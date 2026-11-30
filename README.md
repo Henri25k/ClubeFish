@@ -1,35 +1,45 @@
 # ClubeFish
 
-Protótipo para gestão de clubes, associados e atividades, baseado nos requisitos iniciais do projeto.
+Protótipo para gestão multiclubes baseado nos requisitos do projeto.
 
 ## Projetos
-- `ClubeFish.Web`: painel administrativo em ASP.NET Core Razor Pages.
-- `ClubeFish.Mobile`: app Android em .NET MAUI.
+- `ClubeFish.Web`: painel administrativo Razor Pages e API local de desenvolvimento.
+- `ClubeFish.Mobile`: app Android .NET MAUI para associados.
 
 ## Requisitos
 - .NET SDK 10
-- Para Android: workload Android do .NET, Android SDK, JDK 21 e um emulador ou dispositivo.
+- Android workload, Android SDK, JDK 21 e emulador para o app Android.
 
-## Rodar o painel web
-No terminal, na pasta do projeto:
+## Rodar o painel e a API
+Abra a pasta no VS Code e rode:
 
 ```powershell
 dotnet run --project .\ClubeFish.Web\ClubeFish.Web.csproj
 ```
 
-Abra a URL exibida pelo ASP.NET Core.
+Acesse `http://localhost:5147`. A API local usa `/api/state` e os dados do servidor ficam em `ClubeFish.Web/App_Data/clubefish.json`, arquivo ignorado pelo Git.
 
 ## Rodar o app Android
-Inicie um emulador Android e execute:
+Com o emulador iniciado:
 
 ```powershell
 dotnet build .\ClubeFish.Mobile\ClubeFish.Mobile.csproj -t:Run -f net10.0-android
 ```
 
-## Funcionalidades demonstrativas
-O painel apresenta visão geral, associados, eventos, mensalidades e reservas. Os dados demonstrativos ficam no `localStorage` do navegador. O app móvel tem abas para início, eventos, reservas, financeiro e perfil; é possível registrar interesse em eventos, criar pedidos de reserva, anotar pagamentos, cadastrar dependentes e salvar mensagens/reclamações.
+## Módulos incluídos
+- Vários clubes com ID, sigla, endereço, bairro, cidade, UF, contato, mensalidade e espaços.
+- Associados com CPF, endereço, sexo, estado civil, cidade/UF, telefone, e-mail, nascimento, interesses, tipo, situação e indicação de direito a voto.
+- Cadastro e consulta de dependentes.
+- Eventos com data, horário, local, interesses e público (associados ou público geral).
+- Mensalidades com geração por competência, valor e confirmação demonstrativa do pagamento.
+- Reservas com data/hora inicial e final, agenda e validação de conflitos.
+- Solicitações e reclamações registradas pelo app.
+- Pedidos demonstrativos de aprovação de cadastro e de acesso administrativo.
 
-Os dados criados no app móvel são salvos apenas no aparelho. O painel web usa armazenamento local do navegador. Ainda não há servidor, banco de dados, autenticação ou sincronização entre as duas aplicações. Os dados do painel são exemplos fictícios; não insira dados pessoais reais neste protótipo.
+## Limites desta versão
+A API e o painel compartilham a base JSON local. O app Android ainda salva seus registros no aparelho e não sincroniza com o servidor. A conexão móvel precisa ser habilitada com HTTPS corretamente configurado antes da sincronização.
 
-## Publicação
-Não coloque senhas, tokens, chaves privadas, arquivos `.env`, dados de associados ou configurações com credenciais no repositório. Use um gestor de segredos para credenciais de ambientes reais.
+Os perfis de super admin, presidente, administrador e tesoureiro são apenas demonstrativos: não existe autenticação nem autorização real. A API demonstrativa é bloqueada fora do ambiente de desenvolvimento. Não publique o serviço como sistema de produção nem coloque dados pessoais reais neste protótipo.
+
+Não coloque senhas, tokens, chaves privadas, arquivos `.env` ou dados pessoais no repositório. Para credenciais de produção, use um gestor de segredos.
+
