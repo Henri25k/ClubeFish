@@ -1,0 +1,22 @@
+# Build outputs
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+**/appsettings.Secrets.json
+secrets.json
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/*.log

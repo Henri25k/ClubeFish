@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ClubeFish.Mobile/ClubeFish.Mobile.csproj" />
+  <Project Path="ClubeFish.Web/ClubeFish.Web.csproj" />
+</Solution>
